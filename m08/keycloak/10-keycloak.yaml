@@ -1,0 +1,21 @@
+apiVersion: k8s.keycloak.org/v2alpha1
+kind: Keycloak
+metadata:
+  name: keycloak
+  annotations: {argocd.argoproj.io/sync-wave: "1"}   # after the database
+spec:
+  instances: 1
+  db:
+    vendor: postgres
+    host: keycloak-db
+    database: keycloak
+    usernameSecret: {name: keycloak-db, key: username}
+    passwordSecret: {name: keycloak-db, key: password}
+  http:
+    tlsSecret: keycloak-tls          # lab-CA certificate for 192.168.1.31
+  hostname:
+    hostname: https://192.168.1.31   # the URL browsers AND Argo CD use (the token issuer)
+    strict: true
+  resources:
+    requests: {cpu: 200m, memory: 768Mi}
+    limits: {memory: 1536Mi}

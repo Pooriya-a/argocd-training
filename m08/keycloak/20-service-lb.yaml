@@ -1,0 +1,11 @@
+# The operator creates a ClusterIP Service; this one publishes Keycloak on the LB pool.
+apiVersion: v1
+kind: Service
+metadata:
+  name: keycloak-lb
+  annotations:
+    projectcalico.org/loadBalancerIPs: '["192.168.1.31"]'
+spec:
+  type: LoadBalancer
+  selector: {app: keycloak, app.kubernetes.io/instance: keycloak}
+  ports: [{name: https, port: 443, targetPort: 8443}]
