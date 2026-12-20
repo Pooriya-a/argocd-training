@@ -1,0 +1,6 @@
+apiVersion: v2
+name: webapp
+description: A small chart for the Argo CD training (wraps podinfo)
+type: application
+version: 1.0.0
+appVersion: "6.16.0"
