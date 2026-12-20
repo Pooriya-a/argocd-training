@@ -16,7 +16,7 @@ spec:
           image: ghcr.io/stefanprodan/podinfo:6.17.0
           ports: [{containerPort: 9898, name: http}]
           env:
-            - {name: PODINFO_UI_MESSAGE, value: "deployed by Argo CD from Git"}
+            - {name: PODINFO_UI_MESSAGE, value: "v2 message from Git"}
           readinessProbe:
             httpGet: {path: /readyz, port: http}
           resources:
