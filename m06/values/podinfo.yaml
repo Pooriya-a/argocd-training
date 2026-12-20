@@ -1,0 +1,7 @@
+# Values for the upstream podinfo chart, kept in Git and referenced as $values/...
+replicaCount: 2
+ui:
+  message: "values file from Git, chart from the Helm repo"
+  color: "#6a5acd"
+resources:
+  requests: {cpu: 10m, memory: 32Mi}
