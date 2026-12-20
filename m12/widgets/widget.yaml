@@ -1,0 +1,6 @@
+apiVersion: lab.argocd.io/v1
+kind: Widget
+metadata:
+  name: blue-widget
+spec:
+  color: blue

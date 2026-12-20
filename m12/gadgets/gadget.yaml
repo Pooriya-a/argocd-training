@@ -1,0 +1,14 @@
+# Needs the Gadget CRD, which ANOTHER Application installs
+apiVersion: lab.argocd.io/v1
+kind: Gadget
+metadata:
+  name: red-gadget
+spec:
+  color: red
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gadget-settings
+data:
+  size: large
