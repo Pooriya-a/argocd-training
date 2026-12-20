@@ -13,7 +13,7 @@ spec:
         - name: web
           image: ghcr.io/stefanprodan/podinfo:6.16.0
           env:
-            - {name: PODINFO_UI_MESSAGE, value: "pricelist v2"}
+            - {name: PODINFO_UI_MESSAGE, value: "pricelist v3"}
             - {name: DB_HOST, value: pricelist-db}
           ports: [{containerPort: 9898, name: http}]
           readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 2}

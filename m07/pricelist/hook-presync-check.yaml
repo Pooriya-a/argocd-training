@@ -14,4 +14,4 @@ spec:
       containers:
         - name: check
           image: busybox:1.37
-          command: [sh, -c, 'echo "pre-flight checks OK at $(date +%T)"; exit 0']
+          command: [sh, -c, 'echo "pre-flight check FAILED: database backup missing"; exit 1']
