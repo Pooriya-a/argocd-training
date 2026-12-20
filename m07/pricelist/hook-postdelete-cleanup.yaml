@@ -1,0 +1,17 @@
+# PostDelete: runs after the Application and all its resources are deleted.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: postdelete-cleanup
+  annotations:
+    argocd.argoproj.io/hook: PostDelete
+    argocd.argoproj.io/hook-delete-policy: HookSucceeded
+spec:
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: cleanup
+          image: busybox:1.37
+          command: [sh, -c, 'echo "post-delete cleanup ran at $(date +%T) (e.g. deregister from DNS, remove external DB)"']
