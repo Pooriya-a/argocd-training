@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-frontend
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: shop-frontend}}
+  template:
+    metadata: {labels: {app: shop-frontend}}
+    spec:
+      containers:
+        - name: podinfo
+          image: ghcr.io/stefanprodan/podinfo:6.16.0
+          env:
+            - {name: PODINFO_UI_MESSAGE, value: "shop frontend"}
+            - {name: PODINFO_UI_COLOR, value: "#ad1457"}
+          ports: [{containerPort: 9898}]
+          resources: {requests: {cpu: 10m, memory: 32Mi}, limits: {memory: 64Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: shop-frontend
+spec:
+  selector: {app: shop-frontend}
+  ports: [{port: 9898}]

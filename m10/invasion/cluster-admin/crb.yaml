@@ -1,0 +1,7 @@
+# "Just to make debugging easier": the team's ServiceAccount becomes cluster-admin.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: shop-debug-admin
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: cluster-admin}
+subjects: [{kind: ServiceAccount, name: default, namespace: alab-10-shop-frontend}]
