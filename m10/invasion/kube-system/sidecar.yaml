@@ -1,7 +1,0 @@
-# The destination namespace is allowed, but this object names its own namespace.
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: shop-was-here
-  namespace: kube-system
-data: {owner: team-shop}

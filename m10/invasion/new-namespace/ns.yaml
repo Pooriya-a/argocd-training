@@ -1,5 +1,0 @@
-# Namespaces are allowed now... but is any name allowed?
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: shop-private-playground
