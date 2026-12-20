@@ -11,6 +11,8 @@ spec:
     database: keycloak
     usernameSecret: {name: keycloak-db, key: username}
     passwordSecret: {name: keycloak-db, key: password}
+  ingress:
+    enabled: false                   # no Ingress controller here; 20-service-lb.yaml exposes it
   http:
     tlsSecret: keycloak-tls          # lab-CA certificate for 192.168.1.31
   hostname:
