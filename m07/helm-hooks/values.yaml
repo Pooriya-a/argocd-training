@@ -1,0 +1,10 @@
+revision: "1"
+hooks:
+  - pre-install
+  - post-install
+  - pre-upgrade
+  - post-upgrade
+  - pre-delete
+  - post-delete
+  - pre-rollback
+  - test

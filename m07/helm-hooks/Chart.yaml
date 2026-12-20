@@ -1,0 +1,4 @@
+apiVersion: v2
+name: helm-hooks
+description: One Job per Helm hook type, to see which ones Argo CD runs
+version: 1.0.0

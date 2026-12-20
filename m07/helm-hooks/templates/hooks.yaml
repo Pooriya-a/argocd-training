@@ -1,0 +1,20 @@
+{{- range $i, $h := .Values.hooks }}
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: hook-{{ $h }}
+  annotations:
+    "helm.sh/hook": {{ $h }}
+    "helm.sh/hook-weight": "{{ $i }}"
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 3600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: hook
+          image: busybox:1.37
+          command: [sh, -c, 'echo "helm hook {{ $h }} ran at $(date +%T)"']
+{{- end }}
