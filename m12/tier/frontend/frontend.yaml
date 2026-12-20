@@ -11,7 +11,7 @@ spec:
       containers:
         - name: podinfo
           image: ghcr.io/stefanprodan/podinfo:6.16.0
-          env: [{name: PODINFO_UI_MESSAGE, value: "golist frontend"}]
+          env: [{name: PODINFO_UI_MESSAGE, value: "golist frontend v2"}]
           ports: [{containerPort: 9898}]
           readinessProbe:
             httpGet: {path: /readyz, port: 9898}
