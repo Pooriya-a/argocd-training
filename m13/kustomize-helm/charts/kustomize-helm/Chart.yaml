@@ -1,0 +1,4 @@
+apiVersion: v2
+name: kustomize-helm
+version: 0.1.0
+description: A tiny chart that renders one ConfigMap

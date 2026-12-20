@@ -1,0 +1,17 @@
+# Kustomize inflates the Helm chart, then patches what the chart doesn't let you set.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+helmGlobals:
+  chartHome: charts
+helmCharts:
+  - name: kustomize-helm
+    version: 0.1.0
+    releaseName: kustomize-helm
+patches:
+  - patch: |-
+      apiVersion: v1
+      kind: ConfigMap
+      metadata:
+        name: kustomize-helm
+      data:
+        specialValue: "Added by Kustomize"
