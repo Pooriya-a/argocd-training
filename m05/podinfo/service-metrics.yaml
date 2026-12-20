@@ -1,7 +1,0 @@
-apiVersion: v1
-kind: Service
-metadata:
-  name: podinfo-metrics
-spec:
-  selector: {app: podinfo}
-  ports: [{port: 9797, targetPort: http, name: metrics}]   # invalid: port > 65535
