@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: podinfo
-          image: ghcr.io/stefanprodan/podinfo:6.16.0
+          image: ghcr.io/stefanprodan/podinfo:6.17.0
           ports: [{containerPort: 9898, name: http}]
           env:
             - {name: PODINFO_UI_MESSAGE, value: "deployed by Argo CD from Git"}
