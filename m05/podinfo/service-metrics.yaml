@@ -4,4 +4,4 @@ metadata:
   name: podinfo-metrics
 spec:
   selector: {app: podinfo}
-  ports: [{port: 99999, targetPort: http, name: metrics}]   # invalid: port > 65535
+  ports: [{port: 9797, targetPort: http, name: metrics}]   # invalid: port > 65535
