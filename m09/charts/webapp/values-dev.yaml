@@ -1,0 +1,3 @@
+replicaCount: 1
+message: "dev values file"
+color: "#2e8b57"

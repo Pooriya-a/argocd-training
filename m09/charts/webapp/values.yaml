@@ -1,0 +1,7 @@
+# Chart defaults: the lowest precedence of all values
+replicaCount: 1
+image:
+  repository: ghcr.io/stefanprodan/podinfo
+  tag: ""            # empty = use .Chart.AppVersion
+message: "chart default"
+color: "#34577c"
