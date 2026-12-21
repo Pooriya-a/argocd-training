@@ -1,0 +1,20 @@
+# The same app as a plain Deployment, to see what RollingUpdate can and can't do.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: deployment-demo}
+spec:
+  replicas: 5
+  selector:
+    matchLabels: {app: deployment-demo}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: deployment-demo}
+    spec:
+      containers:
+        - name: rollouts-demo
+          image: argoproj/rollouts-demo:blue
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: http}, periodSeconds: 3}
+          resources: {requests: {cpu: 5m, memory: 32Mi}}
