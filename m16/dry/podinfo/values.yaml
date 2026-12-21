@@ -1,0 +1,6 @@
+podinfo:
+  replicaCount: 1
+  ui:
+    message: "hello from the dry source"
+  resources:
+    requests: {cpu: 10m, memory: 32Mi}

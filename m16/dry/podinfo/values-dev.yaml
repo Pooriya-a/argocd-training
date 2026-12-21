@@ -1,0 +1,4 @@
+podinfo:
+  ui:
+    color: "#34577c"
+    message: "dev"
