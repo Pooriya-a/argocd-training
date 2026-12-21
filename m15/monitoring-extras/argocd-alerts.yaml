@@ -1,0 +1,27 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: argocd-alerts
+  labels:
+    release: kube-prometheus-stack     # our Prometheus only loads rules with this label
+spec:
+  groups:
+    - name: argocd
+      rules:
+        - alert: ArgoCDAppOutOfSync
+          expr: argocd_app_info{sync_status="OutOfSync"} == 1
+          for: 2m
+          labels: {severity: warning}
+          annotations:
+            summary: "{{ $labels.name }} has been OutOfSync for 2 minutes"
+        - alert: ArgoCDAppUnhealthy
+          expr: argocd_app_info{health_status=~"Degraded|Missing|Unknown"} == 1
+          for: 2m
+          labels: {severity: critical}
+          annotations:
+            summary: "{{ $labels.name }} is {{ $labels.health_status }}"
+        - alert: ArgoCDSyncFailing
+          expr: increase(argocd_app_sync_total{phase=~"Error|Failed"}[10m]) > 0
+          labels: {severity: warning}
+          annotations:
+            summary: "Syncs of {{ $labels.name }} are failing"
