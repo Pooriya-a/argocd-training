@@ -1,0 +1,7 @@
+{
+  "repoURL": "git@github.com:Pooriya-a/argocd-training.git",
+  "drySha": "5f61c368a0d9155961cd0622562da0897577c67a",
+  "commands": [
+    "helm template podinfo . --namespace alab-16-prod --values ./m16/dry/podinfo/values.yaml --values ./m16/dry/podinfo/values-prod.yaml --include-crds"
+  ]
+}
