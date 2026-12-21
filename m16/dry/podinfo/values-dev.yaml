@@ -1,7 +1,0 @@
-podinfo:
-  image:
-    repository: ghcr.io/stefanprodan/podinfo
-    tag: 6.17.0
-  ui:
-    color: "#34577c"
-    message: "dev"

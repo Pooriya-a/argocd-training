@@ -1,5 +1,0 @@
-podinfo:
-  replicaCount: 2
-  ui:
-    color: "#7c3434"
-    message: "prod, message v3"

@@ -1,8 +1,0 @@
-# The DRY source: an umbrella chart. One line here decides thousands of rendered lines.
-apiVersion: v2
-name: m16-podinfo
-version: 1.0.0
-dependencies:
-  - name: podinfo
-    version: 7.0.0
-    repository: https://stefanprodan.github.io/podinfo
