@@ -13,7 +13,7 @@ spec:
       containers:
         - name: podinfo
           image: ghcr.io/stefanprodan/podinfo:6.17.0
-          command: [./podinfo, --port=9898, --port-metrics=9797]
+          command: [./podinfo, --port=9898, --port-metrics=9797, --random-error=true]   # the buggy build
           ports: [{name: http, containerPort: 9898}, {name: metrics, containerPort: 9797}]
           readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 3}
           resources: {requests: {cpu: 10m, memory: 32Mi}}
@@ -21,12 +21,16 @@ spec:
     canary:
       canaryService: analysis-demo-canary
       stableService: analysis-demo-stable
+      analysis:                             # background analysis: runs alongside the steps
+        templates: [{templateName: success-rate-continuous}]
+        startingStep: 1                     # start once the canary takes traffic (after step 0)
+        args:
+          - name: pod-hash
+            valueFrom: {podTemplateHashValue: Latest}
       steps:
-        - setWeight: 25                     # 1 of 4 pods
-        - analysis:                         # an inline analysis: the rollout waits for its result
-            templates: [{templateName: success-rate}]
-            args:
-              - name: pod-hash
-                valueFrom: {podTemplateHashValue: Latest}   # the canary's hash
+        - setWeight: 25
+        - pause: {duration: 60s}
         - setWeight: 50
-        - pause: {duration: 20s}
+        - pause: {duration: 60s}
+        - setWeight: 75
+        - pause: {duration: 30s}
