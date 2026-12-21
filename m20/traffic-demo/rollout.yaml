@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata: {name: traffic-demo}
+spec:
+  replicas: 3
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels: {app: traffic-demo}
+  template:
+    metadata:
+      labels: {app: traffic-demo}
+    spec:
+      containers:
+        - name: rollouts-demo
+          image: argoproj/rollouts-demo:blue
+          ports: [{name: http, containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /, port: http}, periodSeconds: 3}
+          resources: {requests: {cpu: 5m, memory: 32Mi}}
+  strategy:
+    canary:
+      canaryService: traffic-demo-canary
+      stableService: traffic-demo-stable
+      trafficRouting:
+        managedRoutes:
+          - name: canary-by-header           # a rule the plugin adds and removes
+        plugins:
+          argoproj-labs/gatewayAPI:
+            httpRoutes:
+              - name: traffic-demo
+                useHeaderRoutes: true
+            namespace: alab-20
+      steps:
+        - setWeight: 5                       # 5% of requests, with 3 replicas
+        - setHeaderRoute:                    # plus: everyone who sends X-Canary: yes
+            name: canary-by-header
+            match:
+              - headerName: X-Canary
+                headerValue: {exact: "yes"}
+        - pause: {}
+        - setWeight: 50
+        - pause: {duration: 20s}

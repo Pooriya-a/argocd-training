@@ -1,0 +1,11 @@
+# Git says: all traffic to stable. During a canary the plugin rewrites the weights
+# (and adds header rules); the Application must ignore those fields.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata: {name: traffic-demo}
+spec:
+  parentRefs: [{name: lab-gateway}]
+  rules:
+    - backendRefs:
+        - {name: traffic-demo-stable, port: 80, weight: 100}
+        - {name: traffic-demo-canary, port: 80, weight: 0}

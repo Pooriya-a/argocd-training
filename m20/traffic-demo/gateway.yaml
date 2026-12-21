@@ -1,0 +1,16 @@
+# A Gateway on the Calico Ingress Gateway (Envoy Gateway). Calico creates the Envoy
+# Deployment and a LoadBalancer Service for it; infrastructure.annotations are copied to them.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata: {name: lab-gateway}
+spec:
+  gatewayClassName: tigera-gateway-class
+  infrastructure:
+    annotations:
+      projectcalico.org/loadBalancerIPs: '["192.168.1.37"]'
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces: {from: Same}
