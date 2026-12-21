@@ -12,7 +12,7 @@ spec:
     spec:
       containers:
         - name: podinfo
-          image: ghcr.io/stefanprodan/podinfo:6.16.0
+          image: ghcr.io/stefanprodan/podinfo:6.17.0
           command: [./podinfo, --port=9898, --port-metrics=9797]
           ports: [{name: http, containerPort: 9898}, {name: metrics, containerPort: 9797}]
           readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 3}
