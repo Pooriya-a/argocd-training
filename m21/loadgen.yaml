@@ -1,0 +1,15 @@
+# Steady traffic (about 20 requests per second) so that there is something to measure.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: loadgen}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: loadgen}}
+  template:
+    metadata: {labels: {app: loadgen}}
+    spec:
+      containers:
+        - name: loadgen
+          image: busybox:1.37
+          command: [sh, -c, 'while true; do wget -q -O /dev/null -T 2 http://analysis-demo/ 2>/dev/null; sleep 0.05; done']
+          resources: {requests: {cpu: 10m, memory: 8Mi}}

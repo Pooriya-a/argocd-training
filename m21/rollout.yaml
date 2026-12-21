@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata: {name: analysis-demo}
+spec:
+  replicas: 4
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels: {app: analysis-demo}
+  template:
+    metadata:
+      labels: {app: analysis-demo}
+    spec:
+      containers:
+        - name: podinfo
+          image: ghcr.io/stefanprodan/podinfo:6.16.0
+          command: [./podinfo, --port=9898, --port-metrics=9797]
+          ports: [{name: http, containerPort: 9898}, {name: metrics, containerPort: 9797}]
+          readinessProbe: {httpGet: {path: /readyz, port: http}, periodSeconds: 3}
+          resources: {requests: {cpu: 10m, memory: 32Mi}}
+  strategy:
+    canary:
+      canaryService: analysis-demo-canary
+      stableService: analysis-demo-stable
+      steps:
+        - setWeight: 25                     # 1 of 4 pods
+        - analysis:                         # an inline analysis: the rollout waits for its result
+            templates: [{templateName: success-rate}]
+            args:
+              - name: pod-hash
+                valueFrom: {podTemplateHashValue: Latest}   # the canary's hash
+        - setWeight: 50
+        - pause: {duration: 20s}
