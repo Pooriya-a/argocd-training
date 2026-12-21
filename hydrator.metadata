@@ -1,7 +1,7 @@
 {
   "repoURL": "git@github.com:Pooriya-a/argocd-training.git",
-  "drySha": "5f61c368a0d9155961cd0622562da0897577c67a",
+  "drySha": "260b4b370e35f07c92d1c2596f49c251668efa7e",
   "author": "pooriya-a <pooria.a@gmail.com>",
-  "date": "2026-12-21T05:23:31Z",
-  "subject": "Module 16: dry source"
+  "date": "2026-12-21T05:25:13Z",
+  "subject": "podinfo chart 7.0.0"
 }

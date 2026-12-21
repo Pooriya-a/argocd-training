@@ -4,17 +4,19 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: podinfo
-    app.kubernetes.io/version: 6.16.0
-    helm.sh/chart: podinfo-6.16.0
+    app.kubernetes.io/version: 7.0.0
+    helm.sh/chart: podinfo-7.0.0
   name: podinfo
   namespace: alab-16-prod
 spec:
   ports:
-    - name: http
+    - appProtocol: http
+      name: http
       port: 9898
       protocol: TCP
       targetPort: http
-    - name: grpc
+    - appProtocol: kubernetes.io/h2c
+      name: grpc
       port: 9999
       protocol: TCP
       targetPort: grpc
@@ -28,8 +30,8 @@ metadata:
   labels:
     app.kubernetes.io/managed-by: Helm
     app.kubernetes.io/name: podinfo
-    app.kubernetes.io/version: 6.16.0
-    helm.sh/chart: podinfo-6.16.0
+    app.kubernetes.io/version: 7.0.0
+    helm.sh/chart: podinfo-7.0.0
   name: podinfo
   namespace: alab-16-prod
 spec:
@@ -66,7 +68,11 @@ spec:
               value: prod
             - name: PODINFO_UI_COLOR
               value: '#7c3434'
-          image: ghcr.io/stefanprodan/podinfo:6.16.0
+            - name: PODINFO_NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          image: ghcr.io/stefanprodan/podinfo:7.0.0
           imagePullPolicy: IfNotPresent
           livenessProbe:
             exec:
@@ -111,6 +117,7 @@ spec:
           volumeMounts:
             - mountPath: /data
               name: data
+      serviceAccountName: default
       terminationGracePeriodSeconds: 30
       volumes:
         - emptyDir: {}
@@ -127,17 +134,21 @@ metadata:
     sidecar.istio.io/inject: "false"
   labels:
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: podinfo
-    app.kubernetes.io/version: 6.16.0
-    helm.sh/chart: podinfo-6.16.0
-  name: podinfo-grpc-test-8bpup
+    app.kubernetes.io/name: podinfo-helm-test
+    app.kubernetes.io/version: 7.0.0
+    helm.sh/chart: podinfo-7.0.0
+  name: podinfo-grpc-test-kxdz0
   namespace: alab-16-prod
 spec:
   containers:
-    - args:
-        - -addr=podinfo.alab-16-prod:9999
-      image: ghcr.io/grpc-ecosystem/grpc-health-probe:v0.4.56
-      name: grpc-health-probe
+    - command:
+        - podcli
+        - check
+        - grpc
+        - podinfo.alab-16-prod:9999
+      image: ghcr.io/stefanprodan/podinfo:7.0.0
+      imagePullPolicy: IfNotPresent
+      name: podcli
   restartPolicy: Never
 ---
 apiVersion: v1
@@ -151,10 +162,10 @@ metadata:
     sidecar.istio.io/inject: "false"
   labels:
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: podinfo
-    app.kubernetes.io/version: 6.16.0
-    helm.sh/chart: podinfo-6.16.0
-  name: podinfo-jwt-test-b0ngz
+    app.kubernetes.io/name: podinfo-helm-test
+    app.kubernetes.io/version: 7.0.0
+    helm.sh/chart: podinfo-7.0.0
+  name: podinfo-jwt-test-vczd2
   namespace: alab-16-prod
 spec:
   containers:
@@ -162,13 +173,18 @@ spec:
         - sh
         - -c
         - |
-          TOKEN=$(curl -sd 'test' ${PODINFO_SVC}/token | jq -r .token) &&
-          curl -sH "Authorization: Bearer ${TOKEN}" ${PODINFO_SVC}/token/validate | grep test
+          TOKEN=$(curl -sSf -H 'Content-Type: application/json' -d "${TOKEN_REQUEST}" ${PODINFO_SVC}/token | sed -n 's/.*"token": *"\([^"]*\)".*/\1/p') &&
+          test -n "${TOKEN}" &&
+          curl -sSf -H "Authorization: Bearer ${TOKEN}" ${PODINFO_SVC}/token/validate | grep '"sub": *"test"' &&
+          curl -sSf ${PODINFO_SVC}/.well-known/jwks.json | grep '"keys"'
       env:
+        - name: TOKEN_REQUEST
+          value: '{"aud":[],"sub":"test"}'
         - name: PODINFO_SVC
           value: podinfo.alab-16-prod:9898
-      image: giantswarm/tiny-tools
-      name: tools
+      image: ghcr.io/stefanprodan/podinfo:7.0.0
+      imagePullPolicy: IfNotPresent
+      name: curl
   restartPolicy: Never
 ---
 apiVersion: v1
@@ -182,10 +198,10 @@ metadata:
     sidecar.istio.io/inject: "false"
   labels:
     app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: podinfo
-    app.kubernetes.io/version: 6.16.0
-    helm.sh/chart: podinfo-6.16.0
-  name: podinfo-service-test-vye04
+    app.kubernetes.io/name: podinfo-helm-test
+    app.kubernetes.io/version: 7.0.0
+    helm.sh/chart: podinfo-7.0.0
+  name: podinfo-service-test-4qyek
   namespace: alab-16-prod
 spec:
   containers:
@@ -197,6 +213,7 @@ spec:
       env:
         - name: PODINFO_SVC
           value: podinfo.alab-16-prod:9898
-      image: curlimages/curl:7.69.0
+      image: ghcr.io/stefanprodan/podinfo:7.0.0
+      imagePullPolicy: IfNotPresent
       name: curl
   restartPolicy: Never
