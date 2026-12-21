@@ -21,7 +21,11 @@ spec:
           annotations:
             summary: "{{ $labels.name }} is {{ $labels.health_status }}"
         - alert: ArgoCDSyncFailing
-          expr: increase(argocd_app_sync_total{phase=~"Error|Failed"}[10m]) > 0
+          # increase() ignores a series' first sample, and a Failed counter is born at 1:
+          # also alert on series that did not exist 10 minutes ago.
+          expr: |
+            increase(argocd_app_sync_total{phase=~"Error|Failed"}[10m]) > 0
+              or (argocd_app_sync_total{phase=~"Error|Failed"} unless argocd_app_sync_total{phase=~"Error|Failed"} offset 10m)
           labels: {severity: warning}
           annotations:
             summary: "Syncs of {{ $labels.name }} are failing"
