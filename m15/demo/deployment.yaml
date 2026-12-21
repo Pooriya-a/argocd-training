@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata: {name: demo}
 spec:
-  replicas: 1
+  replicas: 2
   progressDeadlineSeconds: 30     # report a stuck rollout (Degraded) after 30 s instead of 10 min
   selector: {matchLabels: {app: demo}}
   template:
